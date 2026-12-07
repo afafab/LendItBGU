@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פרסום פריט | מחליף ציוד</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Heebo:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- קובצי JavaScript חיצוניים. defer = הקוד רץ רק אחרי שכל ה-HTML נטען -->
+    <script src="js/utils.js" defer></script>
+    <script src="js/post-item.js" defer></script>
+</head>
+<!-- data-requires-login: רק משתמש מחובר יכול לראות את העמוד הזה (נבדק ב-utils.js) -->
+<body data-requires-login>
+
+    <!-- ===== כותרת עליונה ותפריט ניווט ===== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">מחליף <span>ציוד</span></a>
+            <!-- כפתור תפריט (המבורגר): מופיע רק בטלפון -->
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="פתיחת תפריט">
+                <span class="menu-toggle-bar"></span>
+                <span class="menu-toggle-bar"></span>
+                <span class="menu-toggle-bar"></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="תפריט ראשי">
+                <ul>
+                    <li><a href="index.html">בית</a></li>
+                    <li><a href="search.html">חיפוש</a></li>
+                    <li><a href="post-item.html" class="active" aria-current="page">פרסום פריט</a></li>
+                    <li><a href="my-requests.html">הבקשות שלי</a></li>
+                    <li><a href="login.html" class="logout-link">התחברות</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== תוכן העמוד ===== -->
+    <main>
+        <div class="container">
+            <h1 class="page-title">פרסום פריט חדש</h1>
+            <p class="page-intro">יש לכם ציוד שלא בשימוש? פרסמו אותו, וסטודנטים אחרים יוכלו לבקש להשאיל אותו.</p>
+
+            <div class="post-layout">
+
+                <!-- טופס הפרסום -->
+                <section class="card" aria-labelledby="form-title">
+                    <h2 id="form-title" class="visually-hidden">פרטי הפריט</h2>
+                    <p id="post-message" class="form-message" role="status" hidden></p>
+                    <form id="post-item-form" action="#" method="post" novalidate>
+                        <div class="form-group">
+                            <label for="item-name">שם הפריט <span class="required">*</span></label>
+                            <input type="text" id="item-name" name="itemName" placeholder="לדוגמה: מחשבון מדעי Casio" maxlength="60" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="item-category">קטגוריה <span class="required">*</span></label>
+                                <select id="item-category" name="category" required>
+                                    <option value="">בחרו קטגוריה</option>
+                                    <option value="calculators">מחשבונים</option>
+                                    <option value="chargers">מטענים</option>
+                                    <option value="lab">ציוד מעבדה</option>
+                                    <option value="electronics">אלקטרוניקה</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="item-condition">מצב הפריט <span class="required">*</span></label>
+                                <select id="item-condition" name="condition" required>
+                                    <option value="">בחרו מצב</option>
+                                    <option value="new">כמו חדש</option>
+                                    <option value="good">טוב</option>
+                                    <option value="fair">סביר</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="item-description">תיאור</label>
+                            <textarea id="item-description" name="description" maxlength="300" placeholder="מה חשוב לדעת על הפריט? למשל: מגיע עם כיסוי, מתאים לקורס סטטיסטיקה"></textarea>
+                            <small class="form-hint char-counter" id="description-counter" aria-live="polite">0/300 תווים</small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="available-from">זמין מתאריך <span class="required">*</span></label>
+                                <input type="date" id="available-from" name="availableFrom" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="available-to">זמין עד תאריך <span class="required">*</span></label>
+                                <input type="date" id="available-to" name="availableTo" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pickup-point">נקודת איסוף <span class="required">*</span></label>
+                                <select id="pickup-point" name="pickupPoint" required>
+                                    <option value="">בחרו נקודת איסוף</option>
+                                    <option value="library">ספרייה מרכזית</option>
+                                    <option value="dorms">מעונות</option>
+                                    <option value="cafeteria">קפיטריה מרכזית</option>
+                                    <option value="building-90">בניין 90</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="item-image">תמונה</label>
+                                <input type="file" id="item-image" name="image" accept="image/*">
+                                <small class="form-hint">רשות, עד 5MB</small>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">פרסום הפריט</button>
+                    </form>
+                </section>
+
+                <!-- תצוגה מקדימה של כרטיס הפריט: מתעדכנת בזמן מילוי הטופס (JavaScript) -->
+                <aside class="preview-box" aria-labelledby="preview-title">
+                    <h2 id="preview-title">תצוגה מקדימה</h2>
+                    <article class="item-card">
+                        <div class="item-image"><img id="preview-image" src="images/calculator.svg" alt=""></div>
+                        <div class="item-body">
+                            <span class="tag" id="preview-tag">קטגוריה</span>
+                            <h3 id="preview-name">שם הפריט</h3>
+                            <p class="item-description" id="preview-description" hidden></p>
+                            <p class="item-meta" id="preview-condition">מצב: —</p>
+                            <p class="item-meta" id="preview-pickup">איסוף: —</p>
+                            <p class="item-meta" id="preview-dates">זמין: —</p>
+                        </div>
+                    </article>
+                    <p class="preview-note">כך הפריט יופיע בתוצאות החיפוש.</p>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== אזור תחתון ===== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>מחליף ציוד · פרויקט בקורס בניית מערכות מבוססות WEB</p>
+            <p>אוניברסיטת בן-גוריון בנגב · 2026</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>התחברות | מחליף ציוד</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Heebo:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- קובצי JavaScript חיצוניים. defer = הקוד רץ רק אחרי שכל ה-HTML נטען -->
+    <script src="js/utils.js" defer></script>
+    <script src="js/auth.js" defer></script>
+</head>
+<body class="auth-page">
+
+    <!-- ===== כותרת עליונה ותפריט ניווט ===== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">מחליף <span>ציוד</span></a>
+            <!-- כפתור תפריט (המבורגר): מופיע רק בטלפון -->
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="פתיחת תפריט">
+                <span class="menu-toggle-bar"></span>
+                <span class="menu-toggle-bar"></span>
+                <span class="menu-toggle-bar"></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="תפריט ראשי">                <ul>
+                    <li><a href="index.html">בית</a></li>
+                    <li><a href="search.html">חיפוש</a></li>
+                    <li><a href="post-item.html">פרסום פריט</a></li>
+                    <li><a href="my-requests.html">הבקשות שלי</a></li>
+                    <li><a href="login.html" class="logout-link active" aria-current="page">התחברות</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== תוכן העמוד ===== -->
+    <main>
+        <div class="container">
+            <div class="auth-layout">
+
+                <!-- טופס התחברות -->
+                <section class="card" aria-labelledby="login-title">
+                    <h1 id="login-title" class="auth-title">התחברות</h1>
+                    <p class="page-intro">התחברו עם המייל האוניברסיטאי.</p>
+
+                    <p id="login-message" class="form-message" role="status" hidden></p>
+                    <form id="login-form" action="#" method="post" novalidate>
+                        <div class="form-group">
+                            <label for="login-email">מייל אוניברסיטאי <span class="required">*</span></label>
+                            <input type="email" id="login-email" name="email" placeholder="name@post.bgu.ac.il" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">סיסמה <span class="required">*</span></label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">התחברות</button>
+                    </form>
+
+                    <!-- מעבר לעמוד ההרשמה למי שאין לו חשבון -->
+                    <p class="auth-switch">
+                        אין לך חשבון?
+                        <a href="signup.html">להרשמה</a>
+                    </p>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== אזור תחתון ===== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>מחליף ציוד · פרויקט בקורס בניית מערכות מבוססות WEB</p>
+            <p>אוניברסיטת בן-גוריון בנגב · 2026</p>
+        </div>
+    </footer>
+
+</body>
+</html>
